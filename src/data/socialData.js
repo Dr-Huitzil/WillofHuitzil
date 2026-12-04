@@ -111,7 +111,7 @@ export const socialProfiles = {
         id: 'C96nRt0xOEu',
         type: 'reel',
         title: 'Las Cosas Ya No Son Como Tu Las Ves',
-        category: 'Night Sky Cinematography',
+        category: 'Experimental Cinematography',
         date: 'Jul 26, 2024',
         url: 'https://www.instagram.com/prof.quetzal/reel/C96nRt0xOEu/',
         media: [
@@ -151,7 +151,7 @@ export const socialProfiles = {
         id: 'CqPcjaHOBIF',
         type: 'carousel',
         title: 'El Fuego En El Cielo',
-        category: 'Portraits & Style',
+        category: 'Portraits',
         date: 'Mar 25, 2023',
         url: 'https://www.instagram.com/prof.quetzal/p/CqPcjaHOBIF/',
         media: [
@@ -168,7 +168,7 @@ export const socialProfiles = {
         id: 'CnXouKqSlor',
         type: 'photo',
         title: 'Atentoc',
-        category: 'Portraits & Color Study',
+        category: 'Portraits',
         date: 'Jan 13, 2023',
         url: 'https://www.instagram.com/prof.quetzal/p/CnXouKqSlor/',
         media: [
@@ -183,7 +183,7 @@ export const socialProfiles = {
         id: 'Cj9Ppj0pYsp',
         type: 'photo',
         title: 'Freedom is Free',
-        category: 'Civic & Community',
+        category: 'Community',
         date: 'Oct 20, 2022',
         url: 'https://www.instagram.com/prof.quetzal/p/Cj9Ppj0pYsp/',
         media: [
