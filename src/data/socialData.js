@@ -126,7 +126,7 @@ export const socialProfiles = {
         id: 'C6mqV80PiKc',
         type: 'carousel',
         title: 'Riot',
-        category: 'Botanical & Patio Light',
+        category: 'Portraits',
         date: 'May 05, 2024',
         url: 'https://www.instagram.com/prof.quetzal/p/C6mqV80PiKc/',
         media: [
