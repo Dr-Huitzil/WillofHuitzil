@@ -44,7 +44,7 @@ export const socialProfiles = {
       {
         id: 'DdDdOSwtG4Z',
         type: 'reel',
-        title: 'Outdoor Portrait Reel',
+        title: 'Self Reintroduction',
         category: 'Portraits & Self-Expression',
         date: 'Sep 08, 2026',
         url: 'https://www.instagram.com/prof.quetzal/reel/DdDdOSwtG4Z/',
@@ -60,7 +60,7 @@ export const socialProfiles = {
       {
         id: 'DEV3c-zSixw',
         type: 'photo',
-        title: 'Quetzalcoatl & Pyramid',
+        title: 'Quetzalcoatl',
         category: 'Mesoamerican Digital Art',
         date: 'Jan 02, 2025',
         url: 'https://www.instagram.com/prof.quetzal/p/DEV3c-zSixw/',
@@ -75,7 +75,7 @@ export const socialProfiles = {
       {
         id: 'DD821wDxAg4',
         type: 'reel',
-        title: 'Mind Melt × Flying Nimbus',
+        title: 'Mind Melt × The Mystic Souls',
         category: 'Collab w/ @mind.melt_',
         date: 'Dec 23, 2024',
         url: 'https://www.instagram.com/mind.melt_/reel/DD821wDxAg4/',
@@ -110,7 +110,7 @@ export const socialProfiles = {
       {
         id: 'C96nRt0xOEu',
         type: 'reel',
-        title: 'Orange Moon & Palms',
+        title: 'Las Cosas Ya No Son Como Tu Las Ves',
         category: 'Night Sky Cinematography',
         date: 'Jul 26, 2024',
         url: 'https://www.instagram.com/prof.quetzal/reel/C96nRt0xOEu/',
@@ -125,7 +125,7 @@ export const socialProfiles = {
       {
         id: 'C6mqV80PiKc',
         type: 'carousel',
-        title: 'Hanging Pothos Study',
+        title: 'Riot',
         category: 'Botanical & Patio Light',
         date: 'May 05, 2024',
         url: 'https://www.instagram.com/prof.quetzal/p/C6mqV80PiKc/',
@@ -150,7 +150,7 @@ export const socialProfiles = {
       {
         id: 'CqPcjaHOBIF',
         type: 'carousel',
-        title: 'Dusk Side-Profile',
+        title: 'El Fuego En El Cielo',
         category: 'Portraits & Style',
         date: 'Mar 25, 2023',
         url: 'https://www.instagram.com/prof.quetzal/p/CqPcjaHOBIF/',
@@ -167,7 +167,7 @@ export const socialProfiles = {
       {
         id: 'CnXouKqSlor',
         type: 'photo',
-        title: 'Teal Bench & Bouquet',
+        title: 'Atentoc',
         category: 'Portraits & Color Study',
         date: 'Jan 13, 2023',
         url: 'https://www.instagram.com/prof.quetzal/p/CnXouKqSlor/',
@@ -182,7 +182,7 @@ export const socialProfiles = {
       {
         id: 'Cj9Ppj0pYsp',
         type: 'photo',
-        title: 'Greenfield Write-In',
+        title: 'Freedom is Free',
         category: 'Civic & Community',
         date: 'Oct 20, 2022',
         url: 'https://www.instagram.com/prof.quetzal/p/Cj9Ppj0pYsp/',
