@@ -190,6 +190,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .avatarCircle .avatarInner {
@@ -393,158 +401,102 @@
   padding: 24px 32px 32px;
 }
 
-/* ── Instagram 3x3 Typographic / Icon Grid ────────────────────────────── */
+/* ── Instagram 3x3 Media Grid ─────────────────────────────────────────── */
 .instagramGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
 }
 
-.igCard {
+.igMediaTile {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  width: 100%;
   aspect-ratio: 1 / 1;
-  padding: 16px;
-  background:
-    radial-gradient(circle at 85% 15%, var(--card-accent-glow, var(--teal-dim-15)), transparent 65%),
-    rgba(20, 30, 23, 0.9);
+  padding: 0;
   border: 1px solid var(--white-dim-10);
+  background: #080d08;
   clip-path: var(--clip-chamfer-small);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   overflow: hidden;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.igCard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--card-accent-color, var(--accent-teal-bright));
-  opacity: 0.75;
-}
-
-.igCard:hover {
-  transform: translateY(-3px);
-  border-color: var(--card-accent-color, var(--accent-teal-bright));
+.igMediaTile:hover,
+.igMediaTile:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-teal-bright);
   box-shadow: 0 10px 24px var(--black-dim-40);
 }
 
-.accentTeal {
-  --card-accent-color: var(--accent-teal-bright);
-  --card-accent-glow: var(--teal-dim-18);
+.igThumbMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
 }
 
-.accentCitron {
-  --card-accent-color: var(--accent-citron);
-  --card-accent-glow: rgba(217, 237, 146, 0.14);
+.igMediaTile:hover .igThumbMedia {
+  transform: scale(1.04);
 }
 
-.accentOrchid {
-  --card-accent-color: var(--accent-orchid);
-  --card-accent-glow: rgba(157, 78, 221, 0.16);
-}
-
-.accentGold {
-  --card-accent-color: var(--accent-gold);
-  --card-accent-glow: var(--gold-dim-20);
-}
-
-.accentClay {
-  --card-accent-color: var(--accent-clay);
-  --card-accent-glow: var(--rust-dim-20);
-}
-
-.igCardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.igTypeBadge {
+.igBadgeOverlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  padding: 4px 7px;
   font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  color: var(--card-accent-color, var(--accent-teal-bright));
-  padding: 3px 7px;
-  background: var(--black-dim-30);
-  border: 1px solid var(--white-dim-08);
+  background: rgba(8, 13, 8, 0.78);
+  border: 1px solid var(--white-dim-15);
+  color: var(--text-serif-cream);
+  z-index: 2;
 }
 
-.igExternalIcon {
-  color: var(--text-sans-slate);
-  opacity: 0.45;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.igCard:hover .igExternalIcon {
-  opacity: 1;
-  color: var(--card-accent-color, var(--accent-teal-bright));
-  transform: translate(2px, -2px);
-}
-
-.igCardCenter {
+.igHoverOverlay {
+  position: absolute;
+  inset: 0;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 8px;
-  padding: 6px 2px;
+  justify-content: flex-end;
+  gap: 4px;
+  background: linear-gradient(
+    to top,
+    rgba(6, 11, 7, 0.92) 0%,
+    rgba(6, 11, 7, 0.45) 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
 }
 
-.igGlyph {
-  width: 46px;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--black-dim-30);
-  border: 1px solid var(--white-dim-10);
-  color: var(--card-accent-color, var(--accent-teal-bright));
+.igMediaTile:hover .igHoverOverlay,
+.igMediaTile:focus-visible .igHoverOverlay {
+  opacity: 1;
 }
 
-.igTitle {
+.igOverlayType {
+  font-size: 0.62rem;
+  color: var(--accent-teal-bright);
+  letter-spacing: 0.1em;
+}
+
+.igOverlayTitle {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   line-height: 1.2;
   color: var(--text-serif-cream);
 }
 
-.igCategory {
-  margin: 0;
-  font-size: 0.78rem;
+.igOverlayDate {
+  font-size: 0.62rem;
   color: var(--text-sans-slate);
-  line-height: 1.3;
-}
-
-.igCardFooter {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--white-dim-05);
-}
-
-.igDate {
-  font-size: 0.65rem;
-  color: var(--text-sans-slate);
-  letter-spacing: 0.06em;
-}
-
-.igOpenHint {
-  font-size: 0.65rem;
-  color: var(--card-accent-color, var(--accent-teal-bright));
-  opacity: 0.75;
 }
 
 /* ── YouTube 3x3 Video Grid ───────────────────────────────────────────── */
@@ -767,23 +719,19 @@
   }
 
   .instagramGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
 
-  .igCard {
-    aspect-ratio: auto;
-    min-height: 158px;
-    padding: 12px;
+  .igBadgeOverlay {
+    top: 6px;
+    right: 6px;
+    padding: 3px 5px;
+    font-size: 0.58rem;
   }
 
-  .igGlyph {
-    width: 38px;
-    height: 38px;
-  }
-
-  .igTitle {
-    font-size: 0.92rem;
+  .igHoverOverlay {
+    display: none;
   }
 
   .youtubeGrid {

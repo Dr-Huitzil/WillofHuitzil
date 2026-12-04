@@ -16,15 +16,8 @@ import {
   X,
 } from "lucide-react";
 import { socialProfiles } from "@/data/socialData";
+import InstagramPostModal from "./InstagramPostModal";
 import styles from "./Socials.module.css";
-
-const INSTAGRAM_ACCENTS = {
-  teal: styles.accentTeal,
-  citron: styles.accentCitron,
-  orchid: styles.accentOrchid,
-  gold: styles.accentGold,
-  clay: styles.accentClay,
-};
 
 const getPostTypeMeta = (type) => {
   switch (type) {
@@ -39,6 +32,7 @@ const getPostTypeMeta = (type) => {
 
 const Socials = () => {
   const [activePlatform, setActivePlatform] = useState(null);
+  const [selectedPost, setSelectedPost] = useState(null);
   const [failedThumbIds, setFailedThumbIds] = useState({});
 
   const activeProfile = activePlatform ? socialProfiles[activePlatform] : null;
@@ -154,9 +148,17 @@ const Socials = () => {
                         className={`${styles.avatarRing} ${isInstagram ? styles.avatarCircle : styles.avatarChannel}`}
                       >
                         <div className={styles.avatarInner}>
-                          <span className={`serif-header ${styles.monogram}`}>
-                            {activeProfile.monogram}
-                          </span>
+                          {activeProfile.avatar ? (
+                            <img
+                              src={activeProfile.avatar}
+                              alt={`${activeProfile.displayName} profile`}
+                              className={styles.avatarImg}
+                            />
+                          ) : (
+                            <span className={`serif-header ${styles.monogram}`}>
+                              {activeProfile.monogram}
+                            </span>
+                          )}
                         </div>
                       </div>
 
@@ -247,58 +249,61 @@ const Socials = () => {
                       <div className={styles.instagramGrid}>
                         {activeProfile.items.slice(0, 9).map((post) => {
                           const { label, Icon } = getPostTypeMeta(post.type);
-                          const accentClass =
-                            INSTAGRAM_ACCENTS[post.accent] || styles.accentTeal;
+                          const cover = post.media?.[0];
+                          const slideCount = post.media?.length || 1;
 
                           return (
-                            <a
+                            <button
                               key={post.id}
-                              href={post.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`${styles.igCard} ${accentClass}`}
-                              aria-label={`${post.title} (${post.date}) on Instagram`}
+                              type="button"
+                              className={styles.igMediaTile}
+                              onClick={() => setSelectedPost(post)}
+                              aria-label={`Open ${post.title} (${label}, ${post.date})`}
                             >
-                              <div className={styles.igCardTop}>
-                                <span
-                                  className={`mono-accent ${styles.igTypeBadge}`}
-                                >
-                                  <Icon size={12} />
-                                  <span>{label}</span>
-                                </span>
-                                <ExternalLink
-                                  size={13}
-                                  className={styles.igExternalIcon}
+                              {cover?.kind === "video" ? (
+                                <video
+                                  src={`${cover.src}#t=${cover.previewTime ?? 0.1}`}
+                                  preload="metadata"
+                                  muted
+                                  playsInline
+                                  className={styles.igThumbMedia}
                                 />
-                              </div>
+                              ) : (
+                                <img
+                                  src={cover?.src}
+                                  alt={cover?.alt || post.title}
+                                  loading="lazy"
+                                  className={styles.igThumbMedia}
+                                />
+                              )}
 
-                              <div className={styles.igCardCenter}>
-                                <div className={styles.igGlyph}>
-                                  <Icon size={24} strokeWidth={1.5} />
-                                </div>
+                              {/* Top-right Instagram format indicator */}
+                              <span
+                                className={`mono-accent ${styles.igBadgeOverlay}`}
+                              >
+                                <Icon size={13} />
+                                {slideCount > 1 && <span>{slideCount}</span>}
+                              </span>
+
+                              {/* Hover/focus metadata overlay */}
+                              <div className={styles.igHoverOverlay}>
+                                <span
+                                  className={`mono-accent ${styles.igOverlayType}`}
+                                >
+                                  {label}
+                                </span>
                                 <h4
-                                  className={`serif-header ${styles.igTitle}`}
+                                  className={`serif-header ${styles.igOverlayTitle}`}
                                 >
                                   {post.title}
                                 </h4>
-                                <p className={styles.igCategory}>
-                                  {post.category}
-                                </p>
-                              </div>
-
-                              <div className={styles.igCardFooter}>
                                 <span
-                                  className={`mono-accent ${styles.igDate}`}
+                                  className={`mono-accent ${styles.igOverlayDate}`}
                                 >
                                   {post.date}
                                 </span>
-                                <span
-                                  className={`mono-accent ${styles.igOpenHint}`}
-                                >
-                                  VIEW_POST
-                                </span>
                               </div>
-                            </a>
+                            </button>
                           );
                         })}
                       </div>
@@ -370,6 +375,15 @@ const Socials = () => {
           </AnimatePresence>
         </div>
       </div>
+
+      {selectedPost && (
+        <InstagramPostModal
+          key={selectedPost.id}
+          post={selectedPost}
+          profile={socialProfiles.instagram}
+          onClose={() => setSelectedPost(null)}
+        />
+      )}
     </section>
   );
 };
