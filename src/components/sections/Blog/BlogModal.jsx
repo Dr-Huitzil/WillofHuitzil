@@ -1,7 +1,7 @@
 // src/components/sections/Blog/BlogModal.jsx
 
-import React, { useCallback, useState, useEffect, useRef } from 'react';
-import { FileText, Calendar, Clock, Eye, ChevronRight, ChevronDown, Heart, Link2, Check } from 'lucide-react';
+import { useCallback, useState, useEffect, useRef } from 'react';
+import { Calendar, Clock, Eye, ChevronRight, ChevronDown, Heart, Link2, Check } from 'lucide-react';
 import ModalShell, { ModalCloseButton } from '@/components/ui/ModalShell/ModalShell';
 import { renderMarkdown } from '@/utils/renderMarkdown';
 import CommentSection from './CommentSection/CommentSection';
@@ -98,12 +98,12 @@ const BlogModal = ({ post, onClose }) => {
     }
   };
 
-  if (!post) return null;
-
   const handleToggleExpand = useCallback(
     () => setIsExpanded((prev) => !prev),
     []
   );
+
+  if (!post) return null;
 
   return (
     <ModalShell

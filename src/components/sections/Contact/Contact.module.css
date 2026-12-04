@@ -88,6 +88,7 @@
 .iconBox {
   width: 54px;
   height: 54px;
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -102,6 +103,7 @@
   flex-direction: column;
   gap: 4px;
   flex: 1;
+  min-width: 0;
 }
 
 .linkInfo span:first-child {
@@ -115,10 +117,14 @@
   font-size: 1.2rem;
   color: var(--text-serif-cream);
   font-family: 'Playfair Display', serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .arrow {
   opacity: 0.2;
+  flex-shrink: 0;
   transition: var(--transition-smooth);
   color: var(--accent-rust);
 }

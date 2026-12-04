@@ -1,0 +1,54 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Blog post engagement counters (views, likes)
+    match /posts/{postId} {
+      allow get: if true;
+      allow list: if false;
+
+      // Initial post stats document creation via setDoc(..., { merge: true })
+      allow create: if request.resource.data.keys().hasOnly(['views', 'likes'])
+        && (!('views' in request.resource.data) || (request.resource.data.views is int && request.resource.data.views == 1))
+        && (!('likes' in request.resource.data) || (request.resource.data.likes is int && request.resource.data.likes >= 0 && request.resource.data.likes <= 1));
+
+      // Atomic +1 view increments or +/-1 like toggles (bounded >= 0)
+      allow update: if (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+        && request.resource.data.views is int
+        && request.resource.data.views == resource.data.get('views', 0) + 1
+      ) || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes is int
+        && request.resource.data.likes >= 0
+        && (
+          request.resource.data.likes == resource.data.get('likes', 0) + 1
+          || request.resource.data.likes == resource.data.get('likes', 0) - 1
+        )
+      );
+
+      allow delete: if false;
+
+      // Immutable guest comments with strict schema & length caps
+      match /comments/{commentId} {
+        allow read: if true;
+
+        allow create: if request.resource.data.keys().hasOnly(['author', 'content', 'createdAt'])
+          && request.resource.data.author is string
+          && request.resource.data.author.size() > 0
+          && request.resource.data.author.size() <= 60
+          && request.resource.data.content is string
+          && request.resource.data.content.size() > 0
+          && request.resource.data.content.size() <= 1000
+          && request.resource.data.createdAt == request.time;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // Deny all other collections by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

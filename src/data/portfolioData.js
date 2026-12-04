@@ -34,6 +34,8 @@ export const portfolioData = {
       github: "https://github.com/Dr-Huitzil",
       linkedin: "https://www.linkedin.com/in/ivan-alier-reyes",
       website: "https://WillofHuitzil.com",
+      instagram: "https://www.instagram.com/prof.quetzal/",
+      youtube: "https://www.youtube.com/@Dr.Huitzil",
       resume: resumePDF
     }
   },

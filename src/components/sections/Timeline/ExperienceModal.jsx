@@ -1,7 +1,7 @@
 // src/components/sections/Timeline/ExperienceModal.jsx
 
-import React, { useCallback, useState } from 'react';
-import { Briefcase, Calendar, MapPin, ChevronRight, ChevronDown } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { Calendar, MapPin, ChevronRight, ChevronDown } from 'lucide-react';
 import ModalShell, { ModalCloseButton } from '@/components/ui/ModalShell/ModalShell';
 import { renderMarkdown } from '@/utils/renderMarkdown';
 import styles from './ExperienceModal.module.css';
@@ -9,12 +9,12 @@ import styles from './ExperienceModal.module.css';
 const ExperienceModal = ({ experience, onClose }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  if (!experience) return null;
-
   const handleToggleExpand = useCallback(
     () => setIsExpanded((prev) => !prev),
     []
   );
+
+  if (!experience) return null;
 
   // Boolean() explicitly handles null, undefined, and empty string ""
   const hasLongDescription = Boolean(experience.longDescription);

@@ -1,6 +1,6 @@
 // src/components/sections/Projects/ProjectModal.jsx
 
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ChevronRight, ChevronUp, Monitor, BookOpen, Code2 } from 'lucide-react';
 import ModalShell, { ModalCloseButton } from '@/components/ui/ModalShell/ModalShell';
 import { renderMarkdown } from '@/utils/renderMarkdown';
@@ -11,13 +11,13 @@ const ProjectModal = ({ project, onClose }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState('docs'); // 'docs' | 'scripts'
 
-  // Guard: render nothing if data is missing
-  if (!project) return null;
-
   const handleToggleExpand = useCallback(
     () => setIsExpanded((prev) => !prev),
     []
   );
+
+  // Guard: render nothing if data is missing
+  if (!project) return null;
 
   const hasScripts = Boolean(project.scripts && project.scripts.length > 0);
 

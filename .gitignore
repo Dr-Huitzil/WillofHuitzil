@@ -28,3 +28,8 @@ dist-ssr
 
 .env
 .env.*
+
+# Antigravity Agent Rules
+GEMINI.md
+.agent/
+.agents/

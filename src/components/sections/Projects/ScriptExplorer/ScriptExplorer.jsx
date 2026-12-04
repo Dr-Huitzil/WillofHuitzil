@@ -1,6 +1,6 @@
 // src/components/sections/Projects/ScriptExplorer/ScriptExplorer.jsx
 
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import {
   Copy,
   Check,
@@ -18,9 +18,7 @@ import {
 import styles from './ScriptExplorer.module.css';
 
 const ScriptExplorer = ({ scripts = [] }) => {
-  if (!scripts || scripts.length === 0) return null;
-
-  const [activeId, setActiveId] = useState(scripts[0].id);
+  const [activeId, setActiveId] = useState(() => scripts[0]?.id ?? null);
   const [searchQuery, setSearchQuery] = useState('');
   const [copied, setCopied] = useState(false);
   const [collapsedFolders, setCollapsedFolders] = useState({});
@@ -69,8 +67,10 @@ const ScriptExplorer = ({ scripts = [] }) => {
   }, [filteredGroups]);
 
   const activeScript = useMemo(() => {
-    return scripts.find((s) => s.id === activeId) || scripts[0];
+    return scripts.find((s) => s.id === activeId) || scripts[0] || null;
   }, [scripts, activeId]);
+
+  if (!scripts || scripts.length === 0 || !activeScript) return null;
 
   const toggleFolder = (folderKey) => {
     setCollapsedFolders((prev) => ({

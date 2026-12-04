@@ -8,6 +8,7 @@ import Projects from '@/components/sections/Projects/Projects';
 import CurrentWork from '@/components/sections/CurrentWork/CurrentWork';
 import BlogSection from '@/components/sections/Blog/BlogSection';
 import Timeline from '@/components/sections/Timeline/Timeline';
+import Socials from '@/components/sections/Socials/Socials';
 import Contact from '@/components/sections/Contact/Contact';
 import Footer from '@/components/layout/Footer/Footer';
 import BlogPage from '@/pages/BlogPage';
@@ -44,6 +45,10 @@ function App() {
                   publications={portfolioData.publications}
                 />
               </main>
+            </div>
+
+            <div className="contact-hud-wrapper hud-surface">
+              <Socials />
             </div>
 
             <div className="contact-hud-wrapper hud-surface">
